@@ -1,4 +1,6 @@
-index.<!DOCTYPE html>
+
+
+<!DOCTYPE html>
 
 <html lang="en">
 
@@ -6,7 +8,7 @@ index.<!DOCTYPE html>
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>WORLD MAFIA</title>
 
@@ -14,37 +16,81 @@ index.<!DOCTYPE html>
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#101014;color:#eee;font-family:Arial,sans-serif}
-
-header{background:#1b1b22;padding:20px;border-bottom:2px solid #a71919}
-
-header h1{margin:0;color:#e32626;letter-spacing:3px}
+body{margin:0;background:#09090c;color:#eee;font-family:Arial,sans-serif}
 
 .layout{display:flex;min-height:100vh}
 
-nav{width:155px;background:#19191f;padding:12px 8px}
+nav{width:175px;flex-shrink:0;background:#111116;border-right:1px solid #302025;padding:18px 10px}
 
-nav button{display:block;width:100%;padding:13px 8px;margin:5px 0;background:#292930;color:white;border:0;border-radius:5px;text-align:left;font-size:13px}
+.logo{text-align:center;color:#e52b35;font-size:21px;font-weight:900;letter-spacing:3px;padding:12px 0 25px}
 
-nav button:hover,nav button.active{background:#a71919}
+nav button{display:block;width:100%;padding:13px 10px;margin:5px 0;background:transparent;color:#aaa;border:0;border-radius:6px;text-align:left;font-size:13px}
 
-main{padding:18px;flex:1;min-width:0}
+nav button.active,nav button:hover{background:#48151b;color:white;border-left:3px solid #ed303b}
 
-.card{background:#202027;padding:17px;border-radius:9px;margin-bottom:14px;border:1px solid #34343b}
+main{flex:1;min-width:0;padding:20px}
 
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.topbar{display:flex;justify-content:space-between;margin-bottom:18px}
 
-.stat{background:#292930;padding:15px;border-radius:7px}
+.topbar span{color:#aaa;font-size:12px}
 
-.stat strong{display:block;color:#ed3838;font-size:21px;margin-top:7px}
+.hero{min-height:230px;padding:28px 22px;border:1px solid #63232a;border-radius:12px;background:linear-gradient(90deg,rgba(8,8,12,.97),rgba(30,8,15,.65)),linear-gradient(0deg,#300c12,#17151d 60%,#09090c)}
 
-h2{color:#ed3838}
+.hero h1{font-size:32px;letter-spacing:3px;color:#f13a43;margin:12px 0}
 
-.action{background:#a71919;color:white;border:0;padding:12px;border-radius:5px;margin:5px;cursor:pointer}
+.hero p{color:#bbb;max-width:400px;line-height:1.6}
 
-input{padding:11px;background:#292930;color:white;border:1px solid #555;border-radius:5px;width:100%;margin:7px 0}
+.eyebrow{color:#dca64c;font-size:11px;letter-spacing:3px;font-weight:bold}
 
-.small{color:#aaa;font-size:12px}
+.card{background:#15151b;border:1px solid #292930;border-radius:9px;padding:17px;margin-bottom:14px}
+
+h2{font-size:19px;color:#f0444c;margin-top:0}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+
+.stat{background:#17171e;border:1px solid #303039;border-radius:8px;padding:15px}
+
+.stat span{font-size:10px;color:#999;letter-spacing:1px}
+
+.stat strong{display:block;color:#f0444c;font-size:22px;margin-top:9px}
+
+.columns{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+
+.action{background:#a91e2a;color:white;border:0;border-radius:5px;padding:11px 15px;margin:5px 3px;cursor:pointer;font-weight:bold}
+
+.action:hover{background:#d32b38}
+
+.gold{color:#d8ad5a}
+
+.small{font-size:12px;color:#999}
+
+input{width:100%;padding:12px;background:#222229;border:1px solid #444;color:white;border-radius:5px;margin:8px 0}
+
+.progress{height:7px;background:#303039;border-radius:10px;overflow:hidden;margin-top:10px}
+
+.progress div{height:100%;background:#d52a35}
+
+.news{border-bottom:1px solid #303039;padding:10px 0}
+
+.rank{color:#dca64c;font-weight:bold}
+
+@media(max-width:650px){
+
+nav{width:125px;padding:10px 6px}
+
+nav button{font-size:11px;padding:12px 6px}
+
+.logo{font-size:14px}
+
+main{padding:12px}
+
+.stats{grid-template-columns:repeat(2,1fr)}
+
+.columns{grid-template-columns:1fr}
+
+.hero h1{font-size:24px}
+
+}
 
 </style>
 
@@ -52,101 +98,229 @@ input{padding:11px;background:#292930;color:white;border:1px solid #555;border-r
 
 <body>
 
-<header><h1>WORLD MAFIA</h1><p class="small">RULE THE UNDERWORLD</p></header>
-
 <div class="layout">
 
 <nav>
 
-<button onclick="page('home')" class="active">🏠 Dashboard</button>
+<div class="logo">WORLD<br>MAFIA</div>
 
-<button onclick="page('profile')">👤 My Profile</button>
+<button class="active" onclick="page('home',this)">🏠 Dashboard</button>
 
-<button onclick="page('missions')">📋 Missions</button>
+<button onclick="page('profile',this)">👤 My Profile</button>
 
-<button onclick="page('casino')">🎰 Casino</button>
+<button onclick="page('missions',this)">📋 Missions</button>
 
-<button onclick="page('properties')">🏢 Properties</button>
+<button onclick="page('casino',this)">🎰 Casino</button>
 
-<button onclick="page('jail')">🔒 Jail</button>
+<button onclick="page('properties',this)">🏢 Properties</button>
 
-<button onclick="page('attack')">⚔️ Search & Kill</button>
+<button onclick="page('jail',this)">🔒 Jail</button>
 
-<button onclick="page('bank')">🏦 Bank</button>
+<button onclick="page('attack',this)">⚔️ Search & Kill</button>
 
-<button onclick="page('rankings')">🏆 Rankings</button>
+<button onclick="page('bank',this)">🏦 Bank</button>
+
+<button onclick="page('rankings',this)">🏆 Rankings</button>
 
 </nav>
 
-<main id="content"></main>
+<main>
+
+<div class="topbar"><strong>UNDERWORLD NETWORK</strong><span>● ONLINE</span></div>
+
+<div id="content"></div>
+
+</main>
 
 </div>
 
 <script>
 
-let player={name:"New Mafioso",level:1,xp:0,cash:5000,health:100};
+let player={name:"New Mafioso",level:1,xp:0,cash:5000,health:100,property:false};
 
-function page(p){
+let currentPage="home";
 
-let c=document.getElementById("content");
+function dashboard(){
 
-let pages={
+return `
 
-home:`<h2>MAFIA DASHBOARD</h2>
+<div class="hero">
 
-<div class="card"><h3>Welcome, ${player.name}</h3><p>Your criminal empire starts here.</p></div>
+<div class="eyebrow">WELCOME TO THE UNDERWORLD</div>
 
-<div class="stats">
+<h1>WORLD MAFIA</h1>
 
-<div class="stat">LEVEL<strong>${player.level}</strong></div>
+<p>Build your empire. Earn respect. Rise through the ranks. The city is yours to conquer.</p>
 
-<div class="stat">EXPERIENCE<strong>${player.xp} XP</strong></div>
-
-<div class="stat">CASH<strong>$${player.cash}</strong></div>
-
-<div class="stat">HEALTH<strong>${player.health}%</strong></div>
+<button class="action" onclick="page('missions')">VIEW MISSIONS</button>
 
 </div>
 
-<div class="card"><h3>Latest News</h3><p>Welcome to WORLD MAFIA. Build your reputation and rise through the ranks.</p></div>`,
+<div class="stats">
 
-profile:`<h2>MY PROFILE</h2><div class="card"><h3>${player.name}</h3>Level ${player.level}<p>${player.xp} XP</p><p>Cash: $${player.cash}</p><p>Health: ${player.health}%</p></div>`,
+<div class="stat"><span>PLAYER LEVEL</span><strong>${player.level}</strong></div>
 
-missions:`<h2>MISSIONS</h2><div class="card"><h3>Daily Mission</h3><p>Complete your first mission.</p><button class="action" onclick="mission()">Complete Mission (+100 XP)</button></div>`,
+<div class="stat"><span>EXPERIENCE</span><strong>${player.xp} XP</strong></div>
 
-casino:`<h2>CASINO</h2><div class="card"><p>Try your luck at the casino.</p><button class="action" onclick="gamble()">Play Dice ($100)</button></div>`,
+<div class="stat"><span>CASH BALANCE</span><strong>$${player.cash.toLocaleString()}</strong></div>
 
-properties:`<h2>PROPERTIES</h2><div class="card"><h3>Available Properties</h3><p>Small Apartment - $2,000</p><button class="action" onclick="buy()">Buy Property</button><p id="property"></p></div>`,
+<div class="stat"><span>HEALTH</span><strong>${player.health}%</strong></div>
 
-jail:`<h2>JAIL</h2><div class="card"><h3>Prison Yard</h3><p>AI prisoners are available for fictional busting missions.</p><button class="action" onclick="bust()">Attempt Prison Break (+50 XP)</button><p id="jailresult"></p></div>`,
+</div>
 
-attack:`<h2>SEARCH & KILL</h2><div class="card"><h3>Player Search</h3><p>Search for fictional rival players.</p><input id="target" placeholder="Enter player name"><button class="action" onclick="searchPlayer()">Search Player</button><p id="searchresult"></p></div>`,
+<div class="columns">
 
-bank:`<h2>BANK</h2><div class="card"><p>Cash: $${player.cash}</p><button class="action" onclick="deposit()">Deposit $500</button><button class="action" onclick="withdraw()">Withdraw $500</button></div>`,
+<div class="card">
 
-rankings:`<h2>RANKINGS</h2><div class="card"><h3>WORLD MAFIA LEADERBOARD</h3><p>1. WORLD MAFIA LEGEND</p><p>2. Underboss</p><p>3. Capo</p><p>4. Soldier</p><p>5. Associate</p></div>`
+<h2>PLAYER OVERVIEW</h2>
 
-};
+<h3>${player.name}</h3>
 
-c.innerHTML=pages[p]||pages.home;
+<p class="small">Associate · Level ${player.level}</p>
+
+<p>Experience progress</p>
+
+<div class="progress"><div style="width:${player.xp%100}%"></div></div>
+
+<p class="small">${player.xp%100}/100 XP to next level</p>
+
+<p class="gold">Your empire starts here.</p>
+
+</div>
+
+<div class="card">
+
+<h2>DAILY MISSIONS</h2>
+
+<p>Complete missions to earn experience.</p>
+
+<button class="action" onclick="page('missions')">OPEN MISSIONS</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>UNDERWORLD NEWS</h2>
+
+<div class="news">Welcome to WORLD MAFIA. Your story begins today.</div>
+
+<div class="news">The city rankings are waiting for new legends.</div>
+
+<div class="news">Build your empire and work towards the top rank.</div>
+
+</div>
+
+<div class="card">
+
+<h2>TOP RANK</h2>
+
+<h3 style="color:#ed303b">WORLD MAFIA LEGEND</h3>
+
+<p class="small">The ultimate rank in the underworld.</p>
+
+</div>`;
 
 }
 
-function mission(){player.xp+=100;update()}
+function page(p,button){
 
-function gamble(){if(player.cash>=100){player.cash-=100;if(Math.random()>.5)player.cash+=250;update()}else alert("Not enough cash")}
+currentPage=p;
 
-function buy(){if(player.cash>=2000){player.cash-=2000;document.getElementById("property").innerText="Property purchased!";update()}else alert("Not enough cash")}
+if(button){
 
-function bust(){player.xp+=50;document.getElementById("jailresult").innerText="Mission completed! +50 XP";update()}
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 
-function searchPlayer(){let n=document.getElementById("target").value;document.getElementById("searchresult").innerText=n?"Fictional rival "+n+" found!":"Enter a player name."}
+button.classList.add("active");
 
-function deposit(){alert("Bank account feature coming soon")}
+}
 
-function withdraw(){alert("Bank account feature coming soon")}
+let pages={
 
-function update(){document.getElementById("content").innerHTML="";page("home")}
+home:dashboard(),
+
+profile:`<div class="card"><h2>MY PROFILE</h2><h3>${player.name}</h3><p>Level ${player.level}</p><p>XP: ${player.xp}</p><p>Cash: $${player.cash}</p><p>Health: ${player.health}%</p></div>`,
+
+missions:`<div class="card"><h2>DAILY MISSIONS</h2><p>Complete your first underworld mission.</p><button class="action" onclick="mission()">COMPLETE MISSION (+100 XP)</button><p class="small">Demo rewards only.</p></div>`,
+
+casino:`<div class="card"><h2>THE CASINO</h2><p>Try the demo dice game.</p><button class="action" onclick="gamble()">PLAY DICE ($100)</button><p class="small">Demo game only. No real-money gambling.</p></div>`,
+
+properties:`<div class="card"><h2>PROPERTY EMPIRE</h2><h3>Small Apartment</h3><p>Purchase price: $2,000</p><button class="action" onclick="buy()">BUY PROPERTY</button><p>${player.property?"You own this property.":"Available to purchase."}</p></div>`,
+
+jail:`<div class="card"><h2>THE JAIL</h2><p>Take on a fictional prison challenge and earn XP.</p><button class="action" onclick="bust()">ATTEMPT CHALLENGE (+50 XP)</button></div>`,
+
+attack:`<div class="card"><h2>SEARCH & KILL</h2><p>Search the fictional player directory.</p><input id="target" placeholder="Enter rival player name"><button class="action" onclick="searchPlayer()">SEARCH</button><p id="searchresult"></p><p class="small">Online player features require a multiplayer server.</p></div>`,
+
+bank:`<div class="card"><h2>MAFIA BANK</h2><h3>Cash: $${player.cash.toLocaleString()}</h3><button class="action" onclick="deposit()">DEPOSIT $500</button><button class="action" onclick="withdraw()">WITHDRAW $500</button></div>`,
+
+rankings:`<div class="card"><h2>GLOBAL RANKINGS</h2><p class="rank">1. WORLD MAFIA LEGEND</p><p>2. Underboss</p><p>3. Capo</p><p>4. Soldier</p><p>5. Associate</p></div>`
+
+};
+
+document.getElementById("content").innerHTML=pages[p]||dashboard();
+
+}
+
+function refresh(){page(currentPage)}
+
+function mission(){
+
+player.xp+=100;
+
+player.level+=Math.floor(player.xp/100);
+
+player.xp%=100;
+
+refresh();
+
+}
+
+function bust(){
+
+player.xp+=50;
+
+refresh();
+
+alert("Challenge completed! +50 XP");
+
+}
+
+function gamble(){
+
+if(player.cash<100){alert("Not enough cash");return}
+
+player.cash-=100;
+
+if(Math.random()>.5){player.cash+=250;alert("You won $250!")}
+
+else alert("Better luck next time.");
+
+refresh();
+
+}
+
+function buy(){
+
+if(player.property){alert("You already own this property.");return}
+
+if(player.cash<2000){alert("Not enough cash.");return}
+
+player.cash-=2000;player.property=true;refresh();
+
+}
+
+function searchPlayer(){
+
+let n=document.getElementById("target").value.trim();
+
+document.getElementById("searchresult").innerText=n?"Fictional rival "+n+" found in the demo directory.":"Enter a player name.";
+
+}
+
+function deposit(){alert("Secure bank system will be added with multiplayer.")}
+
+function withdraw(){alert("Secure bank system will be added with multiplayer.")}
 
 page("home");
 
